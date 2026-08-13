@@ -1,0 +1,7 @@
+# Let PHP see Authorization header (fixes Unauthorized on XAMPP/Apache)
+RewriteEngine On
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+# Optional: also map CGI auth
+CGIPassAuth On
